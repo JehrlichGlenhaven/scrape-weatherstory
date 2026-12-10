@@ -1,10 +1,6 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "Tranquil and Seasonable Tonight"
-  },
-  {
-    "src": "assets/weatherstory-2.png",
-    "label": "5-Day Outlook"
+    "label": "Precipitation Outlook"
   }
 ]
