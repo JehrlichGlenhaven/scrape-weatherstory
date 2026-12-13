@@ -1,10 +1,14 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "Tonight's Forecast"
+    "label": "Sunday's Forecast and a Look Ahead"
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "Saturday's Forecast and a Look Ahead"
+    "label": "Rainy Start to the New Week"
+  },
+  {
+    "src": "assets/weatherstory-3.png",
+    "label": "Monday's Coastal Flood Threat"
   }
 ]
