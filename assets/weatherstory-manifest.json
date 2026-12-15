@@ -1,10 +1,14 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "Rainy Start to the New Week"
+    "label": "Additional Rain Through Tonight"
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "Tonight's Coastal Flood Threat"
+    "label": "Today's Severe Storm Potential"
+  },
+  {
+    "src": "assets/weatherstory-3.png",
+    "label": "Gusty Winds on Wednesday"
   }
 ]
