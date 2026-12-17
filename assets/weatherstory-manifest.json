@@ -1,10 +1,10 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "Tonight's Forecast"
+    "label": "Sunny and Seasonable Today"
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "Thursday's Forecast"
+    "label": "5 Day Outlook"
   }
 ]
