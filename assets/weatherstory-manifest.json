@@ -1,10 +1,10 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "3-Day Forecast Summary"
+    "label": "Upcoming Storm"
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "Impactful Storm Around Christmas Eve"
+    "label": "3-Day Forecast Summary"
   }
 ]
