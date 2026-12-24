@@ -1,10 +1,22 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "Upcoming Storm"
+    "label": "Summary of Storm Impacts through Christmas Eve"
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "3-Day Forecast Summary"
+    "label": "Rainfall Through Christmas Eve Night"
+  },
+  {
+    "src": "assets/weatherstory-3.png",
+    "label": "Coastal Flood Threat Through Christmas Eve"
+  },
+  {
+    "src": "assets/weatherstory-4.png",
+    "label": "Maximum Wind Gusts Through Christmas Eve"
+  },
+  {
+    "src": "assets/weatherstory-5.png",
+    "label": "5-Day Outlook"
   }
 ]
