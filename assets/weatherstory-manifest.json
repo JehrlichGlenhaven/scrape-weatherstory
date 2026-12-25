@@ -5,10 +5,14 @@
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "Rainfall Through Christmas Eve Night"
+    "label": "Forecast through Christmas Morning"
   },
   {
     "src": "assets/weatherstory-3.png",
+    "label": "Chance of Accumulating Snow Christmas Morning"
+  },
+  {
+    "src": "assets/weatherstory-4.png",
     "label": "5-Day Outlook"
   }
 ]
