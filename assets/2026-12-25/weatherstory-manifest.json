@@ -1,18 +1,14 @@
 [
   {
     "src": "assets/weatherstory-1.png",
-    "label": "Summary of Storm Impacts through Christmas Eve"
+    "label": "Much Colder Christmas Day"
   },
   {
     "src": "assets/weatherstory-2.png",
-    "label": "Forecast through Christmas Morning"
+    "label": "Coastal Storm Sunday Night into Monday"
   },
   {
     "src": "assets/weatherstory-3.png",
-    "label": "Chance of Accumulating Snow Christmas Morning"
-  },
-  {
-    "src": "assets/weatherstory-4.png",
     "label": "5-Day Outlook"
   }
 ]
