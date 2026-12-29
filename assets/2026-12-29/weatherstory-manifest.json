@@ -1,6 +1,10 @@
 [
   {
     "src": "assets/weatherstory-1.png",
+    "label": "Light rain and snow tonight"
+  },
+  {
+    "src": "assets/weatherstory-2.png",
     "label": "5-Day Outlook"
   }
 ]
