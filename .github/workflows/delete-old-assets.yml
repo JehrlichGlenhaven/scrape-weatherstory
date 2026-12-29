@@ -1,0 +1,56 @@
+name: Delete Old Weather Story Assets
+
+# Manual only: Actions > Delete Old Weather Story Assets > Run workflow.
+# Removes the assets/YYYY-MM-DD/ archive folders dated before the cutoff.
+# The live images and manifest directly in assets/ are never touched.
+on:
+  workflow_dispatch:
+    inputs:
+      before:
+        description: 'Delete folders dated before this day (YYYY-MM-DD); this day is kept'
+        required: true
+        default: '2026-10-30'
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Delete old folders
+        env:
+          BEFORE: ${{ inputs.before }}
+        run: |
+          if [[ ! "$BEFORE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! date -d "$BEFORE" >/dev/null; then
+            echo "Cutoff must be a real date in YYYY-MM-DD form, got: $BEFORE" >&2
+            exit 1
+          fi
+          shopt -s nullglob
+          count=0
+          for dir in assets/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/; do
+            day=$(basename "$dir")
+            if [[ "$day" < "$BEFORE" ]]; then
+              git rm -r --quiet -- "$dir"
+              echo "Deleted $dir"
+              count=$((count + 1))
+            fi
+          done
+          echo "$count folder(s) dated before $BEFORE deleted"
+
+      - name: Commit and push
+        env:
+          BEFORE: ${{ inputs.before }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "Nothing to delete"
+            exit 0
+          fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git commit --quiet -m "Delete Weather Story assets before $BEFORE"
+          # The hourly scraper may have pushed since checkout
+          git pull --rebase
+          git push
