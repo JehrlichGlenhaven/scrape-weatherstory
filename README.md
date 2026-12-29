@@ -1,27 +1,24 @@
 # GSC Weather Channel — NWS Weather Story Edition
 
-This is a copy of the main GSC Weather Channel with an added feature: it pulls **all images** from the Philadelphia NWS Weather Story page tabs and rotates them with the live radar.
+This is a copy of the main GSC Weather Channel with an added feature: it loads **all active Weather Story images** for the Philadelphia office straight from the NWS API and rotates them with the live radar.
 
 ## What's different from the main version
 
 - The live radar still animates as before.
 - Every 30 seconds the radar is replaced by one of the NWS Weather Story images.
-- It grabs **every image under every tab** for that day, not just severe/flood.
+- It shows **every active story**, not just severe/flood. With no active stories, or if the API is down, the radar stays up.
 - The rotation order is: **radar → image 1 → radar → image 2 → radar → image 3 → repeat**.
-- A GitHub Actions workflow automatically downloads fresh images every hour from 10:00 UTC to 22:00 UTC (6 AM - 6 PM Eastern Time).
+- Stories come from `https://api.weather.gov/offices/PHI/weatherstories` and are re-checked every 5 minutes, around the clock.
 - When any NWS alert (watch, warning, advisory, or statement) covers one of the six cities, a color-coded banner appears under the header and cycles through the active alerts, most severe first. Each alert's headline crawls across the screen twice before the next one appears. Data comes from api.weather.gov, refreshes every 5 minutes, and the banner hides itself when nothing is active.
 - The header and 7-day forecast ticker were enlarged (11vh and 23vh of screen height); the radar/current-conditions area is slightly smaller to make room.
-- Images are saved in a date-stamped folder (`assets/YYYY-MM-DD/`) for archiving, and also copied to `assets/` as the latest version for the live site.
+- The dated `assets/YYYY-MM-DD/` folders are an archive from the old scraper. No new ones are added.
 
 ## Files to upload to GitHub
 
-Upload the entire contents of this folder to a new GitHub repository, including the hidden `.github` folder:
+Upload these files to a new GitHub repository:
 
 - `index.html`
 - `logo.png`
-- `assets/` (contains the scraped images; the workflow will update these daily)
-- `.github/workflows/scrape-weatherstory.yml`
-- `scripts/scrape_weatherstory.py`
 
 ## How to enable GitHub Pages
 
@@ -31,18 +28,10 @@ Upload the entire contents of this folder to a new GitHub repository, including 
 4. Source: **Deploy from a branch** → **main** → **/ (root)**.
 5. Save.
 
-## How to enable the daily image scraper
+## Old image scraper
 
-The scraper is controlled by `.github/workflows/scrape-weatherstory.yml`. It runs automatically once the file is on the `main` branch.
-
-To run it manually the first time:
-
-1. Go to **Actions** in the repo.
-2. Click **Scrape NWS Weather Story Images**.
-3. Click **Run workflow**.
+`.github/workflows/scrape-weatherstory.yml` used to download the images on a schedule. The schedule is off; the workflow can still be run by hand from the **Actions** tab.
 
 ## Notes
 
-- The scraper fetches images from `https://www.weather.gov/phi/weatherstory`.
-- If NWS changes the page layout, the scraper may break and need updating.
-- GitHub disables scheduled workflows after 60 days of inactivity. A push or manual run re-enables them.
+- If the stories stop appearing, open the API address above in a browser to check that NWS is returning any.

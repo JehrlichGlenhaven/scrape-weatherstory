@@ -615,25 +615,34 @@
     initRadar();
 
     // ===== NWS WEATHER STORY IMAGE ROTATION =====
-    // Cycles between live radar and all NWS Weather Story tab images every 30 seconds.
-    // Images are scraped hourly from 10:00 UTC to 22:00 UTC by a GitHub Actions workflow.
-    let wxImages = [];
+    // Cycles between live radar and the active NWS Philadelphia (PHI) Weather
+    // Story images every 30 seconds. Stories come straight from the NWS API.
+    const WX_STORIES_URL = 'https://api.weather.gov/offices/PHI/weatherstories';
+    let wxStories = [];
     let wxImageIndex = 0;
 
-    async function loadWeatherStoryManifest() {
+    async function loadWeatherStories() {
       try {
-        const res = await fetch('assets/weatherstory-manifest.json?t=' + Date.now());
-        if (!res.ok) throw new Error('Manifest not found');
-        wxImages = await res.json();
-        console.log('Loaded Weather Story images:', wxImages.length);
+        const res = await fetch(WX_STORIES_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        // The API returns { stories: [...] }, but its spec describes a bare array
+        const stories = Array.isArray(data) ? data : (data.stories || []);
+        wxStories = stories
+          .filter(s => s.download)
+          .sort((a, b) => a.order - b.order);
+        console.log('Loaded Weather Stories:', wxStories.length);
       } catch (err) {
-        // Browsers block fetch() of local files when the page is opened via
-        // file:// — fall back to the default image so the rotation still runs.
-        // On the hosted site (or the local server from the .bat) the fetch
-        // above succeeds and this fallback never runs.
-        console.warn('Could not load Weather Story manifest, using fallback:', err);
-        wxImages = [{ src: 'assets/weatherstory-1.png', label: 'Weather Story' }];
+        // Keep whatever loaded last; with nothing loaded the radar stays up
+        console.warn('Could not load Weather Stories:', err);
       }
+    }
+
+    // Stories inside their start/end window right now
+    function activeWxStories() {
+      const now = Date.now();
+      return wxStories.filter(s =>
+        !(Date.parse(s.startTime) > now) && !(Date.parse(s.endTime) <= now));
     }
 
     function cycleWxImages() {
@@ -647,32 +656,34 @@
       }
 
       // If no images are available, stay on radar
-      if (!wxImages || wxImages.length === 0) {
+      const stories = activeWxStories();
+      if (stories.length === 0) {
         return;
       }
 
       // Try to preload the next Weather Story image before showing it
-      const wxImg = wxImages[wxImageIndex];
+      const story = stories[wxImageIndex % stories.length];
       const preload = new Image();
 
       preload.onload = () => {
         img.src = preload.src;
-        img.alt = wxImg.label || 'Weather Story';
+        img.alt = story.altText || story.title || 'Weather Story';
         overlay.classList.add('visible');
       };
 
       preload.onerror = () => {
         // Image missing or broken — stay on radar and try the next image next cycle
-        console.warn('Weather Story image not available, staying on radar:', wxImg.src);
+        console.warn('Weather Story image not available, staying on radar:', story.download);
       };
 
       // Always advance to the next image for the following cycle
-      wxImageIndex = (wxImageIndex + 1) % wxImages.length;
-      preload.src = wxImg.src + '?t=' + Date.now();
+      wxImageIndex = (wxImageIndex + 1) % stories.length;
+      preload.src = story.download;
     }
 
-    // Load the manifest first, then start cycling
-    loadWeatherStoryManifest();
+    // Load the stories, re-check every 5 minutes, and start cycling
+    loadWeatherStories();
+    setInterval(loadWeatherStories, 300000);
     setInterval(cycleWxImages, 30000);
 
     // ===== NWS ALERTS BANNER =====
